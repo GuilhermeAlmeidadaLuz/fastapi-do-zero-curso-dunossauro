@@ -15,7 +15,7 @@ def read_root():
 
 @app.get('/ola-mundo-html', response_class=HTMLResponse)
 def read_ola_mundo_html():
-    return '''
+    return """
     <html>
         <head>
             <title>Olá mundo!</title>
@@ -24,4 +24,4 @@ def read_ola_mundo_html():
             <h1>Olá mundo!</h1>
         </body>
     </html>
-    '''
+    """

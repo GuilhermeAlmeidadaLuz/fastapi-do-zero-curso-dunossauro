@@ -12,6 +12,7 @@ app = FastAPI()
 def read_root():
     return {'message': 'Olá Mundo!'}
 
+
 @app.get('/ola-mundo-html', response_class=HTMLResponse)
 def read_ola_mundo_html():
     return '''

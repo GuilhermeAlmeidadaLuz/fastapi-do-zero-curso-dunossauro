@@ -6,12 +6,18 @@ from fast_zero.app import app
 
 
 def test_root_deve_retornar_ok_e_ola_mundo():
-    client = TestClient(app)    # Arrange (Organizar) - ambiente/contexto
+    client = TestClient(app)  # Arrange (Organizar) - ambiente/contexto
 
-    response = client.get('/')  # Act (Agir) - declarar a rota alvo do teste ou SUT (Sistema Sob Teste, pt-br) e a ação/método
+    response = client.get('/')  # Act (Agir) - declarar a rota alvo do teste
+    # ou SUT (Sistema Sob Teste, pt-br) e a ação/método
 
-    assert response.status_code == HTTPStatus.OK    # Assert (Afirmar) - verificação booeleana (afirmar que a resposta do teste é a resposta esperada, ou não: True ou False)
-    assert response.json() == {'message': 'Olá Mundo!'} # Assert (Afirmar) - verificação booeleana (afirmar que a resposta do teste é a resposta esperad, ou não: True ou False)
+    assert response.status_code == HTTPStatus.OK  # Assert (Afirmar) -
+    # verificação booeleana (afirmar que a resposta do teste é a resposta
+    # esperada, ou não: True ou False)
+    assert response.json() == {'message': 'Olá Mundo!'}  # Assert (Afirmar) -
+    # verificação booeleana (afirmar que a resposta do teste é a resposta
+    # esperado, ou não: True ou False)
+
 
 def test_url_ola_mundo_retorna_html():
     client = TestClient(app)  # Arrange
@@ -22,4 +28,3 @@ def test_url_ola_mundo_retorna_html():
     assert response.status_code == HTTPStatus.OK  # Assert
 
     assert '<h1>Olá mundo!</h1>' in response.text  # Assert
-

@@ -23,8 +23,30 @@ def test_url_ola_mundo_retorna_html():
     client = TestClient(app)  # Arrange
 
     response = client.get('/ola-mundo-html')  # Act
-    print(response)
+    # print(response)
 
     assert response.status_code == HTTPStatus.OK  # Assert
 
     assert '<h1>Olá mundo!</h1>' in response.text  # Assert
+
+
+def test_create_user():
+    client = TestClient(app)  # Arrange
+
+    response = client.post(
+            '/users/',
+            json={
+                    'username': 'alice',
+                    'email': 'alice@example.com',
+                    'password': 'secret',
+                },
+            )  # Act
+    print(response)
+
+    assert response.status_code == HTTPStatus.CREATED  # Assert
+
+    assert response.json() == {
+                 'username': 'alice',
+                 'email': 'alice@example.com',
+                 'id': 1,
+            }  # Assert - verify if response dict is the dict waited

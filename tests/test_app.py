@@ -1,12 +1,14 @@
 from http import HTTPStatus
 
-from fastapi.testclient import TestClient
+# from fastapi.testclient import TestClient
 
-from fast_zero.app import app
+# from fast_zero.app import app
+
+# client is now a pytest fixture on conftest.py, repassed to functions
 
 
-def test_root_deve_retornar_ok_e_ola_mundo():
-    client = TestClient(app)  # Arrange (Organizar) - ambiente/contexto
+def test_root_deve_retornar_ok_e_ola_mundo(client):
+    # client = TestClient(app)  # Arrange (Organizar) - ambiente/contexto
 
     response = client.get('/')  # Act (Agir) - declarar a rota alvo do teste
     # ou SUT (Sistema Sob Teste, pt-br) e a ação/método
@@ -19,8 +21,8 @@ def test_root_deve_retornar_ok_e_ola_mundo():
     # esperado, ou não: True ou False)
 
 
-def test_url_ola_mundo_retorna_html():
-    client = TestClient(app)  # Arrange
+def test_url_ola_mundo_retorna_html(client):
+    # client = TestClient(app)  # Arrange
 
     response = client.get('/ola-mundo-html')  # Act
     # print(response)
@@ -30,8 +32,8 @@ def test_url_ola_mundo_retorna_html():
     assert '<h1>Olá mundo!</h1>' in response.text  # Assert
 
 
-def test_create_user():
-    client = TestClient(app)  # Arrange
+def test_create_user(client):
+    # client = TestClient(app)  # Arrange
 
     response = client.post(
             '/users/',

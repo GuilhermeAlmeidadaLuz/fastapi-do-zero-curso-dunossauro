@@ -1,9 +1,9 @@
 from http import HTTPStatus
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 
-from fast_zero.schemas import Message, UserDB, UserPublic, UserSchema
+from fast_zero.schemas import Message, UserDB, UserList, UserPublic, UserSchema
 
 app = FastAPI()
 
@@ -29,6 +29,7 @@ def read_ola_mundo_html():
     """
 
 
+# User endpoints
 @app.post('/users', status_code=HTTPStatus.CREATED, response_model=UserPublic)
 def create_user(user: UserSchema):
     '''
@@ -73,3 +74,23 @@ def create_user(user: UserSchema):
     database.append(user_with_id)  # user with {id,username, email, password}
 
     return user_with_id  # only {id, username, email} validated by UserPublic
+
+
+@app.get('/users', response_model=UserList)
+def read_users():
+    return {'users': database}
+
+
+@app.put('/users/{user_id}', response_model=UserPublic)
+def update_user(user_id: int, user: UserSchema):
+    # creates a list with the user found or empty list, using lenght to check 
+    # user_found = [user_db for user_db in database if user_db.id == user_id]
+    if user_id > len(database) or user_id < 1:
+        raise HTTPException(
+                status_code=HTTPStatus.NOT_FOUND, detail='User not found'
+        )
+    
+    user_with_id = UserDB(**user.model_dump(), id=user_id)
+    database[user_id - 1] = user_with_id
+
+    return user_with_id

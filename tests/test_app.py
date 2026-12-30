@@ -51,4 +51,22 @@ def test_create_user(client):
                  'username': 'alice',
                  'email': 'alice@example.com',
                  'id': 1,
-            }  # Assert - verify if response dict is the dict waited
+            }  # Assert - verify if response dict is the dict expected
+
+
+def test_read_users(client):
+    response = client.get('/users/')
+
+    print(response)
+
+    assert response.status_code == HTTPStatus.OK
+
+    assert response.json() == {
+            'users': [
+                {
+                    'username': 'alice',
+                    'email': 'alice@example.com',
+                    'id': 1,
+                }
+            ]
+    }   # Assert - verify if response dict is the dict expected
